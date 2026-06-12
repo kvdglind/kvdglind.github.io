@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Personal Website</title>
+    <style>
+        :root{
+            --bg:#fafafa;
+            --card:#fff;
+            --muted:#6b7280;
+            --accent:#111827;
+            --tile-fill:rgba(17,24,39,0.06);
+            --max-width:840px;
+            --gutter:24px;
+            --radius:10px;
+            --nav-height:56px;
+        }
+
+        html,body{height:100%}
+        body{
+            margin:0;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            background:var(--bg);
+            color:var(--accent);
+            -webkit-font-smoothing:antialiased;
+        }
+        /* force the publications/education grid to stack vertically (publications first) */
+        @media all{
+            .grid{ grid-template-columns:1fr !important; }
+
+            /* extend einstein tiling image across the full viewport for top/bottom bars */
+            .tile-bar{
+                height:80px;
+                background-image: url("./tiling.png");
+                background-repeat: repeat-x;
+                background-position: top center;
+                background-size: auto 80px; /* keep the pattern tile height consistent */
+                overflow:hidden;
+                display:block;
+            }
+            /* hide the inline SVG fallback when using the external tiling image */
+            .tile-bar svg{ display:none; }
+        }
+        body{
+            -moz-osx-font-smoothing:grayscale;
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            padding:0;
+        }
+            -moz-osx-font-smoothing:grayscale;
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            padding:0;
+        }
+        /* make layout fill the entire viewport */
+        body{
+            min-height:100vh;          /* ensure body fills viewport height */
+            align-items:stretch;       /* let children span full width when appropriate */
+        }
+
+        /* allow the central site area to grow between the tile bars and footer */
+        .site{
+            flex:1 1 auto;
+            display:flex;
+            flex-direction:column;
+            width:100%;
+        }
+
+        /* let the main card expand to occupy remaining vertical space */
+        main{
+            flex:1 1 auto;
+            display:flex;
+            flex-direction:column;
+            padding:28px;
+            box-sizing:border-box;
+        }
+
+        /* make page content scroll internally if it grows taller than available space */
+        main .page{
+            overflow:auto;
+        }
+
+        /* keep footer and tile bars from shrinking */
+        .tile-bar, footer{ flex-shrink:0; }
+        /* decorative tiling bars */
+        .tile-bar{
+            width:100%;
+            height:80px;
+            overflow:hidden;
+            display:block;
+            background:transparent;
+            flex-shrink:0;
+        }
+        .tile-bar svg{display:block;width:100%;height:100%}
+
+        /* page container */
+        .site{
+            width:100%;
+            max-width:var(--max-width);
+            padding:calc(var(--gutter)*1.25);
+            box-sizing:border-box;
+        }
+
+        header{
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:8px;
+            padding-bottom:8px;
+            margin-bottom:12px;
+        }
+
+        .brand{
+            display:flex;
+            align-items:center;
+            gap:12px;
+        }
+        .initial{
+            width:44px;height:44px;border-radius:10px;
+            display:grid;place-items:center;
+            background:linear-gradient(180deg,#111827,#374151);
+            color:white;font-weight:700;
+            font-size:16px;
+        }
+        h1{font-size:20px;margin:0}
+        nav a{
+            text-decoration:none;color:var(--muted);padding:8px 10px;border-radius:8px;
+        }
+        nav a.active{color:var(--accent);background:rgba(17,24,39,0.04)}
+
+        main{
+            background:var(--card);
+            border-radius:var(--radius);
+            padding:28px;
+            box-shadow:0 1px 0 rgba(16,24,40,0.03);
+        }
+
+        .bio{
+            line-height:1.6;color:#111827;
+            max-width:58ch;
+        }
+
+        .meta{margin-top:14px;color:var(--muted);font-size:0.95rem}
+        .actions{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+        .btn{
+            border:1px solid rgba(17,24,39,0.06);
+            background:white;padding:8px 12px;border-radius:8px;color:var(--accent);
+            text-decoration:none;font-size:0.95rem;
+        }
+
+        /* second page layout */
+        .grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+            gap:18px;
+            margin-top:8px;
+        }
+        .card{
+            background:linear-gradient(180deg,rgba(255,255,255,0.9),transparent);
+            border-radius:10px;padding:16px;border:1px solid rgba(16,24,40,0.04);
+        }
+        .card h3{margin:0 0 8px 0;font-size:1rem}
+        ul{margin:0;padding-left:18px;color:var(--muted);line-height:1.6}
+        li{margin-bottom:8px;font-size:0.95rem}
+
+        footer{
+            width:100%;max-width:var(--max-width);padding:calc(var(--gutter)*0.9);
+            box-sizing:border-box;color:var(--muted);font-size:0.9rem;
+            display:flex;justify-content:space-between;align-items:center;
+        }
+
+        /* page visibility */
+        section.page{display:none}
+        section.page.active{display:block}
+
+        /* responsive tweaks */
+        @media (max-width:560px){
+            .site{padding:18px}
+            .brand{gap:8px}
+            .initial{width:40px;height:40px}
+        }
+    </style>
+</head>
+<body>
+    <!-- top decorative tiling bar -->
+    <div class="tile-bar" aria-hidden="true" style="background-image: url('./tiling.png'); background-repeat: repeat-x; background-position: top center; background-size: auto 80px;"></div>
+
+    <div class="site" role="main">
+        <header>
+            <div class="brand">
+                <div>
+                    <h1 id="site-title">Kevin van de Glind</h1>
+                    <div style="font-size:0.9rem;color:var(--muted)">PhD Researcher @ TU/e</div>
+                </div>
+            </div>
+
+            <nav aria-label="Primary">
+                <a href="#home" id="nav-home" class="active">Home</a>
+                <a href="#cv" id="nav-cv">Publications & Education</a>
+            </nav>
+        </header>
+
+        <main>
+            <!-- Home page -->
+            <section id="home" class="page active" aria-labelledby="home-title">
+            <style>
+            /* widen the central column so the white card uses more of the viewport */
+            :root { --max-width: 1100px; }
+
+            /* target the immediate flex row in #home and keep text + image on one line when space allows */
+            #home > div[style*="display:flex"] {
+                display: flex;
+                gap: 24px;
+                align-items: flex-start;
+                flex-wrap: nowrap; /* prevent the image from dropping under the text on wider viewports */
+            }
+
+            /* make the left text column flexible and allow it to shrink (prevents overflow) */
+            #home > div[style*="display:flex"] > div:first-child {
+                flex: 1 1 420px;
+                min-width: 0;
+            }
+
+            /* ensure the portrait stays a fixed width and doesn't shrink */
+            #home img[alt*="Portrait"] {
+                flex: 0 0 200px;
+                max-width: 200px;
+                height: auto;
+                object-fit: cover;
+                border-radius: 10px;
+            }
+
+            /* keep mobile behaviour (wrap on small screens) */
+            @media (max-width:560px){
+                #home > div[style*="display:flex"] {
+                flex-wrap: wrap;
+                }
+            }
+            </style>
+
+            <h2 id="home-title" style="margin-top:0">Hi,</h2>
+            <div style="display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;">
+                <div style="flex:1 1 420px;min-width:0;">
+                    <p class="bio" style="max-width:80ch;margin:0"></p>
+                        I am <em>Kevin</em>, a PhD researcher in the <em>Formal System Analysis</em> group at TU/e.<br>
+                        As systems get more and more complex, the models with which we analyze 
+                        them need to be expressive enough to capture this intricate behaviour. 
+                        Therefore, my main interests lay in the analysis of continuously stochastically timed and nondeterministic models.
+                        In particular, we look at <em>CTMCs</em> and <em>Markov Automata</em>. Moreover, in any real-world machine, one may not be able to get the exact transition values 
+                        as these may be obtained through measurements, naturally resulting in parameter uncertainty.
+                        Thus, we are very much interested in looking at <em>parametric extensions</em> of the above models as well. 
+                        All of this to be able to capture complex real-world machines and make analysis of these possible.
+                        <br><br>
+                        If any of these strike as interesting to you, feel free to contact me:<br>
+                        <div style="text-align:center;margin-top:8px;">
+                            <em>k.v.d.glind[the-email-sign]tue[end-of-sentence-sign]nl</em>
+                        </div>
+                    </p>
+
+                    <script>
+                    (function(){
+                        // Ensure the Publications & Education content is actually inside the #cv section
+                        // so it stays hidden on the homepage until the #cv hash is shown.
+                        document.addEventListener('DOMContentLoaded', function(){
+                            var cvSection = document.getElementById('cv');
+                            if (!cvSection) return;
+
+                            var cvTitle = document.getElementById('cv-title');
+                            var possibleGrid = cvTitle ? cvTitle.nextElementSibling : null;
+
+                            // If the title is already inside #cv, nothing to do.
+                            if (cvTitle && cvSection.contains(cvTitle)) return;
+
+                            var nodesToMove = [];
+                            if (cvTitle) nodesToMove.push(cvTitle);
+                            if (possibleGrid && possibleGrid.classList && possibleGrid.classList.contains('grid')) {
+                                nodesToMove.push(possibleGrid);
+                            }
+
+                            nodesToMove.forEach(function(node){
+                                cvSection.appendChild(node);
+                            });
+                        });
+                    })();
+                    </script>
+                </div>
+
+                <div style="flex:0 0 200px;display:flex;flex-direction:column;align-items:center;margin:0">
+                    <img src="./portrait.jpg" alt="Portrait of Kevin van de Glind" style="width:200px;height:auto;border-radius:10px;object-fit:cover;border:1px solid rgba(16,24,40,0.04);box-shadow:0 1px 0 rgba(16,24,40,0.03);">
+                    <div style="font-size:0.75rem;color:var(--muted);margin-top:8px">Photograph by A. Swinkels</div>
+                </div>
+            </div>
+
+            <style>
+            /* When CV is shown, remove the main "box" so its children flow directly under the header */
+            body.cv-active-cv main {
+                display: contents; /* lets the main's children participate in layout as if main didn't exist */
+            }
+
+            /* show only the CV page and hide other pages */
+            body.cv-active-cv .page { display: none !important; }
+            body.cv-active-cv #cv { display: block !important; }
+
+            /* neutralize any visual/card/padding/border styles that came from main */
+            body.cv-active-cv main,
+            body.cv-active-cv main > * {
+                background: transparent !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                border-radius: 0 !important;
+                box-shadow: none !important;
+                border: 0 !important;
+            }
+
+            /* ensure the CV content sits immediately beneath the header/navigation */
+            body.cv-active-cv .site > header + * {
+                margin-top: 0 !important;
+                padding-top: 0 !important;
+            }
+            body.cv-active-cv main{
+                background: transparent !important;
+                border-radius: 0 !important;
+                box-shadow: none !important;
+            }
+
+            /* Keep the CV section spacing consistent with the original layout. */
+            body.cv-active-cv #cv{
+                background: transparent;
+                margin-top: -28px;
+                padding-top: 28px;
+            }
+            </style>
+
+            <script>
+            (function(){
+                function updateFlag(){
+                    document.body.classList.toggle('cv-active-cv', location.hash === '#cv');
+                }
+                window.addEventListener('hashchange', updateFlag);
+                updateFlag();
+            })();
+            </script>
+            </section>
+
+            <!-- CV page -->
+            <section id="cv" class="page" aria-labelledby="cv-title" style="margin-top:-40px;padding-top:0"></section>
+            <h2 id="cv-title" style="margin-top:0">Publications & Education</h2>
+            <div class="grid" role="list">
+                <div class="card" aria-labelledby="pubs-title">
+                <h3 id="pubs-title" style="margin-top:-20px; margin-bottom:8px;">Publications</h3>
+                <ul id="publications-list">
+                    <li>
+                    Kevin van de Glind, Matthias Volk and Tim Willemse, 'Verification of Parametric Markov Automata under Time-bounded Reachability' in QEST+FORMATS 2026
+                    </li>
+                    
+                    <!-- Add more &lt;li&gt; items here to extend the list -->
+                </ul>
+                </div>
+
+
+                <div class="card" aria-labelledby="auxiliary">
+                <h3 id="auxiliary-title">Auxiliary</h3>
+                <ul id="auxiliary-list">
+                    <li>
+                    QEST-FORMATS 2026 Artifact Evaluation
+                    </li>
+                    <li>
+                    TACAS 2026 Artifact Evaluation
+                    </li>
+                    <li>
+                        FM 2026 Invited Reviewer
+                    </li>
+                    <!-- Add more &lt;li&gt; items here to extend the list -->
+                </ul>
+                </div>
+
+                <div class="card" aria-labelledby="degree-title">
+                <h3 id="degree-title">Degrees</h3>
+                <ul id="degree-list">
+                    <li>
+                    MSc. Mathematics (Cum Laude) — Radboud University Nijmegen, 2025
+                    </li>
+                    <li>
+                    BSc. Computer Science — Radboud University Nijmegen, 2023
+                    </li>
+                   <li>
+                    BSc. Mathematics — Radboud University Nijmegen, 2023
+                    </li>
+                    <!-- Add more &lt;li&gt; items here to extend the list -->
+                </ul>
+                </div>
+                
+                <div class="card" aria-labelledby="edu-title">
+                <h3 id="edu-title">Education</h3>
+                <ul id="education-list">
+                    <li>
+                    Bachelor End Project (Supervision)
+                    </li>
+                    <li>
+                    Master Seminar (Supervision)
+                    </li>
+                    <li>
+                    Automata and Formal Languages
+                    </li>
+                    <li>
+                    Functional Programming
+                    </li>
+                    <li>
+                    Software Specification
+                    </li>
+                    <!-- Add more &lt;li&gt; items here to extend the list -->
+                </ul>
+                </div>
+
+                
+            </div>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <div style="display:flex;gap:12px;align-items:center">
+            <div style="font-weight:600">Kevin van de Glind</div>
+            <div style="color:var(--muted)">• minimalist personal site</div>
+        </div>
+        <div style="color:var(--muted)">© <span id="year"></span></div>
+    </footer>
+
+    <!-- bottom decorative tiling bar -->
+    <div class="tile-bar" aria-hidden="true" style="position:fixed;left:0;right:0;bottom:0;height:80px;pointer-events:none;background-image: url('./tiling.png'); background-repeat: repeat-x; background-position: bottom center; background-size: auto 80px;"></div>
+
+
+    <script>
+        // Small client-side routing for two pages (keeps everything in one file)
+        (function(){
+            const pages = {
+                '#home': document.getElementById('home'),
+                '#cv': document.getElementById('cv')
+            };
+            const navLinks = {
+                '#home': document.getElementById('nav-home'),
+                '#cv': document.getElementById('nav-cv')
+            };
+
+            function show(hash){
+                const key = hash in pages ? hash : '#home';
+                Object.values(pages).forEach(p => p.classList.remove('active'));
+                pages[key].classList.add('active');
+
+                Object.values(navLinks).forEach(a => a.classList.remove('active'));
+                navLinks[key].classList.add('active');
+
+                // update focus for accessibility
+                pages[key].querySelector('h2')?.focus?.();
+                history.replaceState(null, '', key);
+            }
+
+            window.addEventListener('hashchange', ()=> show(location.hash));
+            // initial
+            show(location.hash || '#home');
+
+            // fill dynamic bits
+            document.getElementById('year').textContent = new Date().getFullYear();
+        })();
+    </script>
+</body>
+</html></div></p>
